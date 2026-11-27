@@ -1,0 +1,191 @@
+{
+  "axes": {
+    "b": 2,
+    "i": 5,
+    "j": 6,
+    "k": 7,
+    "l": 6,
+    "o": 5
+  },
+  "tile_axes": {
+    "i": 2,
+    "j": 3,
+    "k": 3,
+    "l": 3,
+    "o": 2
+  },
+  "tensors": [
+    {
+      "id": "A",
+      "axes": [
+        "b",
+        "i",
+        "j"
+      ],
+      "kind": "dense",
+      "seed": 110
+    },
+    {
+      "id": "B",
+      "axes": [
+        "j",
+        "k"
+      ],
+      "kind": "block",
+      "blocks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "seed": 219
+    },
+    {
+      "id": "C",
+      "axes": [
+        "k",
+        "l"
+      ],
+      "kind": "block",
+      "blocks": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "seed": 311
+    },
+    {
+      "id": "D",
+      "axes": [
+        "l",
+        "i",
+        "o"
+      ],
+      "kind": "dense",
+      "seed": 119
+    },
+    {
+      "id": "diag",
+      "axes": [
+        "j",
+        "j"
+      ],
+      "kind": "dense",
+      "seed": 410
+    }
+  ],
+  "output": [
+    "b",
+    "i",
+    "o"
+  ],
+  "changes": [
+    {
+      "id": "value",
+      "tensor": "B",
+      "blocks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "seed": 881
+    },
+    {
+      "id": "topology",
+      "tensor": "B",
+      "blocks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "seed": 881
+    }
+  ],
+  "requests": [
+    {
+      "id": "north",
+      "cut_axis": "i",
+      "selection": [
+        0,
+        5
+      ],
+      "max_items": 10,
+      "held": 1
+    },
+    {
+      "id": "corner",
+      "cut_axis": "i",
+      "selection": [
+        2,
+        5
+      ],
+      "max_items": 10,
+      "held": 0
+    },
+    {
+      "id": "wide",
+      "cut_axis": "o",
+      "selection": [
+        0,
+        5
+      ],
+      "max_items": 20,
+      "held": 2
+    }
+  ],
+  "workspace": {
+    "bytes": 2432,
+    "multiply_add_weight": 2,
+    "input_element_weight": 1,
+    "planning_rank": 6,
+    "planning_max_tensors": 6,
+    "benchmark_axes": {
+      "b": 2,
+      "i": 25,
+      "j": 30,
+      "k": 34,
+      "l": 29,
+      "o": 26
+    },
+    "stress_bytes": 83725
+  }
+}
